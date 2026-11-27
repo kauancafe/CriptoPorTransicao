@@ -70,7 +70,6 @@ export default function App() {
 
   const handleCopiar = async () => {
     if (!resultado) return;
-    // Contrato III: copia exatamente o texto cifrado sem aspas, espaços ou quebras extras
     await navigator.clipboard.writeText(resultado.textoCifrado);
     setCopiado(true);
     setTimeout(() => setCopiado(false), 2500);
@@ -79,7 +78,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4">
       <div className="max-w-4xl mx-auto space-y-6">
-        {/* Cabeçalho */}
         <header className="border-b border-slate-800 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -96,7 +94,6 @@ export default function App() {
           </div>
         </header>
 
-        {/* Atalhos para Testes de Aceite */}
         <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-400 mb-2.5">
             Casos de Teste da Especificação (clique para carregar):
@@ -115,7 +112,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Formulário de Entrada */}
         <form
           onSubmit={handleCriptografar}
           className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5 shadow-lg"
@@ -170,7 +166,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Alerta de Erro Estrito (Contrato IV) */}
           {erro && (
             <div
               role="alert"
@@ -189,7 +184,6 @@ export default function App() {
           </button>
         </form>
 
-        {/* Resultado e Auditoria Visual */}
         {resultado && (
           <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6 shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -213,7 +207,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Caixa de Saída Literal */}
             <div>
               <div className="flex justify-between text-xs text-slate-400 mb-1.5">
                 <span>Texto Cifrado (sem padding ou separadores):</span>
@@ -228,7 +221,6 @@ export default function App() {
               </pre>
             </div>
 
-            {/* Grade de Transposição (Apoio à Demonstração Integrada) */}
             {resultado.grade.length > 0 && (
               <div className="space-y-3">
                 <h3 className="text-sm font-medium text-slate-300">
